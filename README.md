@@ -39,7 +39,45 @@
 ### Step 12: 
   Stop
 # Program:
+#include<stdio.h>
+
+void swapv(int x,int y)
+{
+    int temp;
+    temp=x;
+    x=y;
+    y=temp;
+    printf("Inside swapv: %d %d\n",x,y);
+}
+
+void swapr(int *x,int *y)
+{
+    int temp;
+    temp=*x;
+    *x=*y;
+    *y=temp;
+}
+
+int main()
+{
+    int a=10,b=20;
+
+    printf("Before swapv: %d %d\n",a,b);
+    swapv(a,b);
+    printf("After swapv: %d %d\n",a,b);
+
+    printf("Before swapr: %d %d\n",a,b);
+    swapr(&a,&b);
+    printf("After swapr: %d %d\n",a,b);
+
+    return 0;
+}
 # Output:
+Before swapv: 10 20
+Inside swapv: 20 10
+After swapv: 10 20
+Before swapr: 10 20
+After swapr: 20 10
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +115,36 @@
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+
+int fibo(int x)
+{
+    if(x==0 || x==1)
+        return x;
+    else
+        return fibo(x-1)+fibo(x-2);
+}
+
+int main()
+{
+    int n,i;
+
+    printf("Enter number of terms: ");
+    scanf("%d",&n);
+
+    printf("Fibonacci series:\n");
+
+    for(i=0;i<n;i++)
+    {
+        printf("%d ",fibo(i));
+    }
+
+    return 0;
+}
 # Output:
+Enter number of terms: 7
+Fibonacci series:
+0 1 1 2 3 5 8
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +186,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include<stdio.h>
+
+void printEvenOdd(int cur,int limit)
+{
+    if(cur>limit)
+        return;
+
+    printf("%d ",cur);
+
+    printEvenOdd(cur+2,limit);
+}
+
+int main()
+{
+    int lowerLimit,upperLimit;
+
+    printf("Enter lower limit: ");
+    scanf("%d",&lowerLimit);
+
+    printf("Enter upper limit: ");
+    scanf("%d",&upperLimit);
+
+    printf("Even/Odd numbers:\n");
+
+    printEvenOdd(lowerLimit,upperLimit);
+
+    return 0;
+}
 # Output:
+Enter lower limit: 2
+Enter upper limit: 10
+Even/Odd numbers:
+2 4 6 8 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +260,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int *ptr,n,i,sum=0;
+
+    printf("Enter number of elements: ");
+    scanf("%d",&n);
+
+    ptr=(int*)calloc(n,sizeof(int));
+
+    if(ptr==NULL)
+    {
+        printf("Memory not allocated");
+        return 0;
+    }
+
+    printf("Enter elements:\n");
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&ptr[i]);
+        sum=sum+ptr[i];
+    }
+
+    printf("Sum = %d",sum);
+
+    free(ptr);
+
+    return 0;
+}
 # Output:
+Enter number of elements: 5
+Enter elements:
+10 20 30 40 50
+Sum = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +331,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+
+void displayArray(int *arr,int size)
+{
+    int i;
+
+    for(i=0;i<size;i++)
+    {
+        printf("%d ",*(arr+i));
+    }
+}
+
+int main()
+{
+    int arr[5],i;
+
+    printf("Enter 5 elements: ");
+
+    for(i=0;i<5;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+
+    printf("Array elements are:\n");
+    displayArray(arr,5);
+
+    return 0;
+}
 # Output:
+Enter 5 elements: 10 20 30 40 50
+Array elements are:
+10 20 30 40 50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
